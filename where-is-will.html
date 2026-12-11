@@ -1,0 +1,108 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маша · Stranger Things · Where’s Will?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500;1,600&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EF;--paper:#fff;--ink:#1D1B18;--soft:#4A4640;--muted:#8E877D;--line:#E9E3DA;--line2:#DDD5C9;--tint:#F3EEE6;--acc:#8E2B3A;--ok:#2E7D57;--okbg:#EAF5EE;--bad:#C0443A;--badbg:#FBECEA;--shown:#B5862A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16.5px/1.55 Onest,system-ui,sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 22px 60px}
+.kick{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:600 clamp(32px,4.4vw,50px)/1.05 Lora,Georgia,serif;letter-spacing:-.01em;margin:10px 0 12px}h1 i{font-style:italic;color:var(--acc)}
+.intro{color:var(--soft);max-width:900px;margin:0 0 18px}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.how span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:700;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:start}
+.vbox{position:sticky;top:14px}.vbox video{width:100%;border-radius:16px;background:#000;display:block}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:700 14.5px Onest,system-ui,sans-serif;cursor:pointer;border-radius:999px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);padding:8px 15px}
+button:hover{border-color:var(--ink)}button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn{background:var(--acc);border-color:var(--acc);color:#fff;padding:10px 20px}
+.pane{background:var(--paper);border:1px solid var(--line);border-radius:18px;height:calc(100vh - 60px);max-height:720px;min-height:420px;overflow-y:auto;padding:0 8px 10px;scrollbar-width:thin}
+.ph{position:sticky;top:0;z-index:2;background:var(--paper);padding:12px 8px 9px;font:800 12px Onest,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ph button{padding:3px 10px;font-size:12px;letter-spacing:0;text-transform:none}
+.ln{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:9px 6px;border-radius:12px;transition:background .2s}
+.ln.cur{background:#FBF3E4}
+.pb{width:32px;height:32px;padding:0;border-radius:50%;font-size:11px;background:var(--tint);border-color:var(--tint)}.ln.cur .pb{background:var(--acc);border-color:var(--acc);color:#fff}
+.who{font:800 13px Onest,system-ui,sans-serif;letter-spacing:.03em}
+.en{font-size:17.5px;font-weight:500;line-height:2.15}
+.ru .tx{color:var(--soft);font-size:15.5px;line-height:1.9}
+.g{white-space:nowrap}
+.g input{font:700 17px Onest,system-ui,sans-serif;border:0;border-bottom:2px solid var(--line2);background:transparent;color:var(--acc);text-align:center;outline:none;padding:0 2px}
+.g input:focus{border-color:var(--acc)}
+.g.ok input{color:var(--ok);border-color:var(--ok)}.g.bad input{color:var(--bad);border-color:var(--bad);text-decoration:line-through}.g.shown input{color:var(--shown);border-color:var(--shown)}
+.eye{padding:0 5px;font-size:12px;border:0;background:none;opacity:.55;vertical-align:1px}.eye:hover{opacity:1}
+.fx{color:var(--ok);font-weight:800;margin-left:3px}.g.shown .fx{color:var(--shown)}
+.rw{border-radius:6px;padding:0 3px;transition:.2s}.rw.hid{display:inline-block;min-width:64px;border-bottom:2px solid var(--line2);color:transparent;padding:0;vertical-align:-2px;height:1.2em}.rw.lit.hid{background:#FCE7A8}.rw.lit{background:#FCE7A8;color:var(--ink);font-weight:800}
+.ru.hide .tx{filter:blur(6px);cursor:pointer}.ru.hide .ln:hover .tx{filter:none}
+.foot{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700}
+.foot b{font:600 28px Lora,Georgia,serif;color:var(--acc)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);font-weight:700}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+.wl{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.wl h3{margin:0 0 10px;font:600 22px Lora,Georgia,serif}.wl div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px}.wl p{margin:0}.wl b{color:var(--acc)}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.vbox{grid-column:1/-1;position:static}.pane{height:480px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.wl div{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="kick">Homework · Stranger Things · S1E1</div>
+<h1>Where’s <i>Will?</i> 🔦</h1>
+<p class="intro">Утро у Байерсов: Джойс опаздывает на работу и вдруг понимает, что Уилла нет дома. Сначала посмотри сцену целиком. Потом включай по одной реплике и вписывай пропущенные слова. Здесь можно сидеть сколько угодно: слушай фразу на повторе и медленнее.</p>
+<div class="how"><span>▶ у строки — только эта реплика</span><span>🔁 — реплика на повторе</span><span>🐢 0.75× — медленнее</span><span>Enter — проверить слово</span><span>👁 — не услышала? покажи ответ</span><span>справа — перевод: пропущенные слова откроются, когда проверишь</span></div>
+<div class="grid">
+ <div class="vbox"><video id="V" src="scene2.mp4" controls playsinline preload="metadata"></video>
+  <div class="ctl"><button id="all">▶ Вся сцена</button><button id="rep">🔁 Повтор реплики: выкл</button><button id="slow">🐢 0.75×</button></div>
+  <div class="leg" style="margin-top:12px"><span><i style="background:var(--ok)"></i>верно</span><span><i style="background:var(--bad)"></i>ошибка</span><span><i style="background:var(--shown)"></i>подсмотрела</span></div></div>
+ <div class="pane" id="PE"><div class="ph">English · впиши слова <span id="cnt">0 / 23</span></div><div id="EN"></div></div>
+ <div class="pane ru" id="PR"><div class="ph">Перевод <button id="hideRu">спрятать</button></div><div id="RU"></div></div>
+</div>
+<div class="foot"><button class="btn" id="chk">Проверить всё</button><span id="res"></span><button id="again">🔁 Начать заново</button><button id="send">📩 Отправить результат</button><span id="msg" style="color:var(--soft)"></span></div>
+<div class="wl"><h3>Полезные фразы из сцены</h3><div><p><b>couch</b> — диван</p><p><b>get up / get somebody up</b> — вставать / разбудить кого-то</p><p><b>make sure</b> — убедиться, проследить</p><p><b>cover (for somebody)</b> — подменить на работе</p><p><b>extra cash</b> — лишние деньги</p><p><b>take shifts</b> — брать смены</p><p><b>It’s not a big deal</b> — ничего страшного</p><p><b>stay over / spend the night</b> — остаться ночевать</p><p><b>a little bit after 8</b> — чуть после восьми</p><p><b>leave early</b> — уйти пораньше</p></div></div>
+</div>
+<script>
+const D = {"lines": [{"t": 0.5, "end": 2.1, "who": "Joyce", "en": "Where the hell are they?", "ru": "Да где же они?"}, {"t": 2.1, "end": 3.4, "who": "Joyce", "en": "Jonathan?", "ru": "Джонатан?"}, {"t": 3.4, "end": 4.8, "who": "Jonathan", "en": "Check the {couch}!", "ru": "Посмотри на {диване}!"}, {"t": 4.8, "end": 6.4, "who": "Joyce", "en": "Ugh, I did.", "ru": "Ой, смотрела уже."}, {"t": 6.4, "end": 10.9, "who": "Joyce", "en": "Oh… Got them.", "ru": "О… Нашла."}, {"t": 10.9, "end": 13.7, "who": "Joyce", "en": "Okay, sweetie, I will see you {tonight}.", "ru": "Всё, милый, увидимся {вечером}."}, {"t": 13.7, "end": 14.6, "who": "Jonathan", "en": "Yeah, see you {later}.", "ru": "Ага, {до вечера} / увидимся."}, {"t": 14.6, "end": 15.2, "who": "Joyce", "en": "Where’s Will?", "ru": "А где Уилл?"}, {"t": 15.2, "end": 17.7, "who": "Jonathan", "en": "Oh, I didn’t get him {up} yet. He’s probably still {sleeping}.", "ru": "Ой, я его ещё не {разбудил}. Наверное, ещё {спит}."}, {"t": 17.7, "end": 19.6, "who": "Joyce", "en": "Jonathan, you have to {make sure} he’s up!", "ru": "Джонатан, ты должен {следить, чтобы} он вставал!"}, {"t": 19.6, "end": 20.9, "who": "Jonathan", "en": "Mom, I’m making {breakfast}.", "ru": "Мам, я готовлю {завтрак}."}, {"t": 20.9, "end": 22.8, "who": "Joyce", "en": "I told you this a {thousand} times.", "ru": "Я говорила тебе это {тысячу} раз."}, {"t": 22.8, "end": 29.6, "who": "Joyce", "en": "Will! Come on, {honey}. It’s time to get up.", "ru": "Уилл! Давай, {милый}. Пора вставать."}, {"t": 29.6, "end": 32.0, "who": "Joyce", "en": "He came home {last night}, right?", "ru": "Он ведь пришёл домой {вчера вечером}?"}, {"t": 32.0, "end": 33.1, "who": "Jonathan", "en": "He’s not in his {room}?", "ru": "Его нет в {комнате}?"}, {"t": 33.1, "end": 35.4, "who": "Joyce", "en": "Did he come home or not?", "ru": "Он приходил домой или нет?"}, {"t": 35.4, "end": 35.9, "who": "Jonathan", "en": "I don’t know.", "ru": "Я не знаю."}, {"t": 35.9, "end": 36.8, "who": "Joyce", "en": "You don’t know?", "ru": "Ты не знаешь?"}, {"t": 36.8, "end": 39.4, "who": "Jonathan", "en": "No. I got home {late}. I was {working}.", "ru": "Нет. Я пришёл {поздно}. Я {работал}."}, {"t": 39.4, "end": 40.4, "who": "Joyce", "en": "You were working?", "ru": "Ты работал?"}, {"t": 40.4, "end": 44.1, "who": "Jonathan", "en": "Yeah, Eric asked if I could cover. I said yeah. I just thought we could use the {extra} cash.", "ru": "Да, Эрик попросил подменить его. Я согласился. Я подумал, нам не помешают {лишние} деньги."}, {"t": 44.1, "end": 45.5, "who": "Joyce", "en": "Jonathan, we’ve talked about this.", "ru": "Джонатан, мы же это обсуждали."}, {"t": 45.5, "end": 46.5, "who": "Jonathan", "en": "I know, I know.", "ru": "Знаю, знаю."}, {"t": 46.5, "end": 48.5, "who": "Joyce", "en": "You can’t take {shifts} when I’m working.", "ru": "Ты не можешь брать {смены}, когда я работаю."}, {"t": 48.5, "end": 53.3, "who": "Jonathan", "en": "Mom, it’s not a big {deal}. Look, he was at the Wheelers’ all day. I’m sure he just {stayed} over.", "ru": "Мам, это не {страшно}. Он весь день был у Уилеров. Точно просто {остался} у них ночевать."}, {"t": 53.3, "end": 58.5, "who": "Joyce", "en": "I can’t {believe} you. I can’t believe you sometimes.", "ru": "Я тебе {поражаюсь}. Иногда я просто тебе поражаюсь."}, {"t": 58.5, "end": 62.6, "who": "Nancy", "en": "That’s disgusting.", "ru": "Фу, гадость."}, {"t": 62.6, "end": 63.7, "who": "Mike", "en": "You’re disgusting!", "ru": "Сама ты гадость!"}, {"t": 63.7, "end": 65.2, "who": "Karen", "en": "Hello?", "ru": "Алло?"}, {"t": 65.2, "end": 66.8, "who": "Joyce", "en": "Hi, Karen. It’s Joyce.", "ru": "Привет, Карен. Это Джойс."}, {"t": 66.8, "end": 68.4, "who": "Karen", "en": "Oh, Joyce, hi.", "ru": "О, Джойс, привет."}, {"t": 68.4, "end": 71.7, "who": "Wheelers", "en": "What the hell, Mike? — Hey! — Quiet! — Language! — Are you kidding?", "ru": "Ты чего, Майк? — Эй! — Тихо! — Не выражайся! — Ты шутишь?"}, {"t": 71.7, "end": 73.6, "who": "Joyce", "en": "Was that Will I {heard} back there?", "ru": "Это Уилла я там {слышу}?"}, {"t": 73.6, "end": 75.0, "who": "Karen", "en": "Will? No, no, no, it’s just Mike.", "ru": "Уилла? Нет-нет, это Майк."}, {"t": 75.0, "end": 76.7, "who": "Joyce", "en": "Will didn’t {spend} the night?", "ru": "Уилл не {оставался} на ночь?"}, {"t": 76.7, "end": 80.5, "who": "Karen", "en": "No, he left here a little bit {after} 8:00. Why? He’s not home?", "ru": "Нет, он ушёл чуть {после} восьми. А что? Его нет дома?"}, {"t": 80.5, "end": 84.7, "who": "Joyce", "en": "Um, you know what? I think he just left {early} for… for {school}.", "ru": "Эм, знаешь что? Наверное, он просто ушёл {пораньше} в… в {школу}."}, {"t": 84.7, "end": 87.3, "who": "Joyce", "en": "Thank you so much. Bye. — Okay. Bye.", "ru": "Большое спасибо. Пока. — Пока."}], "col": {"Joyce": "#8E2B3A", "Jonathan": "#2F4E6E", "Nancy": "#7A4E9C", "Mike": "#2E7D57", "Karen": "#B5654A", "Wheelers": "#8E877D"}}, SURL = "https://script.google.com/macros/s/AKfycby4sacYRD9z4OLLtRosPU0xPdJqrm03axtxiHspuuy1RjORxGvqhRwj5iYqPi004zNq/exec";
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/[‘’`]/g, "'").replace(/[.!?,…]/g, '').replace(/\s+/g, ' ').trim();
+const V = $('#V'), EN = $('#EN'), RU = $('#RU'), PE = $('#PE'), PR = $('#PR');
+let stopAt = null, rep = false, gid = 0;
+function render(){ EN.innerHTML = ''; RU.innerHTML = ''; gid = 0;
+  D.lines.forEach((l, i) => { const c = D.col[l.who] || '#555';
+    const ids = []; const en = esc(l.en).replace(/\{([^}]+)\}/g, (m, a) => { const id = gid++; ids.push(id);
+      return `<span class="g" data-a="${esc(a)}" data-id="${id}"><input style="width:${Math.max(4, a.length + 2)}ch" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="eye" title="Не услышала — показать ответ">👁</button></span>`; });
+    let k = 0; const ru = esc(l.ru).replace(/\{([^}]+)\}/g, (m, a) => `<span class="rw hid" data-r="${ids[k++]}" data-w="${a}"></span>`);
+    const a = document.createElement('div'); a.className = 'ln'; a.dataset.i = i;
+    a.innerHTML = `<button class="pb">▶</button><div><div class="who" style="color:${c}">${l.who}</div><div class="en">${en}</div></div>`; EN.append(a);
+    const b = document.createElement('div'); b.className = 'ln'; b.dataset.i = i;
+    b.innerHTML = `<span></span><div><div class="who" style="color:${c}">${l.who}</div><div class="tx">${ru}</div></div>`; RU.append(b); });
+  $$('.pb', EN).forEach(b => b.onclick = () => playLine(+b.closest('.ln').dataset.i));
+  const gs = $$('.g', EN);
+  gs.forEach((g, j) => { const inp = g.querySelector('input');
+    inp.onkeydown = ev => { if (ev.key === 'Enter') { check(g); const nx = gs.slice(j + 1).find(x => !x.dataset.done); if (nx) nx.querySelector('input').focus(); } };
+    inp.onfocus = () => lit(g.dataset.id);
+    g.querySelector('.eye').onclick = () => { reveal(g); const nx = gs.slice(j + 1).find(x => !x.dataset.done); if (nx) nx.querySelector('input').focus(); }; });
+  eq(); upd(); $('#res').textContent = ''; }
+function lit(id){ $$('.rw.lit').forEach(x => x.classList.remove('lit')); const r = $(`.rw[data-r="${id}"]`); if (r) r.classList.add('lit'); }
+function fin(g, cls){ const rw = $(`.rw[data-r="${g.dataset.id}"]`); if (rw) { rw.classList.remove('hid'); rw.textContent = rw.dataset.w; } g.dataset.done = cls; g.classList.add(cls); const inp = g.querySelector('input'); inp.disabled = true; g.querySelector('.eye').remove(); lit(g.dataset.id); upd(); }
+function check(g){ if (g.dataset.done) return; const inp = g.querySelector('input'); if (!inp.value.trim()) return;
+  const good = norm(inp.value) === norm(g.dataset.a); if (!good) g.insertAdjacentHTML('beforeend', `<span class="fx">${esc(g.dataset.a)}</span>`); fin(g, good ? 'ok' : 'bad'); }
+function reveal(g){ if (g.dataset.done) return; g.querySelector('input').value = g.dataset.a; fin(g, 'shown'); }
+function upd(){ const gs = $$('.g', EN); $('#cnt').textContent = `${gs.filter(g => g.dataset.done).length} / ${gs.length}`; }
+function eq(){ $$('.ln', EN).forEach((a, i) => { const b = RU.children[i]; a.style.minHeight = b.style.minHeight = ''; const h = Math.max(a.offsetHeight, b.offsetHeight); a.style.minHeight = b.style.minHeight = h + 'px'; }); }
+function playLine(i){ const l = D.lines[i]; V.currentTime = l.t; stopAt = { i, end: l.end - 0.05 }; V.play(); }
+V.addEventListener('timeupdate', () => { const t = V.currentTime;
+  if (stopAt && t >= stopAt.end) { if (rep) { V.currentTime = D.lines[stopAt.i].t; } else { V.pause(); stopAt = null; } }
+  let c = -1; D.lines.forEach((l, i) => { if (t >= l.t - 0.05) c = i; });
+  $$('.ln', EN).forEach((x, i) => x.classList.toggle('cur', i === c)); $$('.ln', RU).forEach((x, i) => x.classList.toggle('cur', i === c));
+  if (c >= 0 && c !== window._last && !V.paused) { window._last = c; const el = EN.children[c]; PE.scrollTo({ top: Math.max(0, el.offsetTop - 70), behavior: 'smooth' }); } });
+let lock = false; const sync = (a, b) => a.addEventListener('scroll', () => { if (lock) return; lock = true; b.scrollTop = a.scrollTop; requestAnimationFrame(() => lock = false); });
+sync(PE, PR); sync(PR, PE);
+$('#all').onclick = () => { stopAt = null; V.currentTime = 0; V.play(); };
+$('#rep').onclick = () => { rep = !rep; $('#rep').classList.toggle('on', rep); $('#rep').textContent = '🔁 Повтор реплики: ' + (rep ? 'вкл' : 'выкл'); };
+$('#slow').onclick = () => { V.playbackRate = V.playbackRate === 1 ? 0.75 : 1; $('#slow').classList.toggle('on', V.playbackRate !== 1); };
+$('#hideRu').onclick = () => { PR.classList.toggle('hide'); $('#hideRu').textContent = PR.classList.contains('hide') ? 'показать' : 'спрятать'; };
+function score(){ const gs = $$('.g', EN); return [gs.filter(g => g.dataset.done === 'ok').length, gs.filter(g => g.dataset.done === 'shown').length, gs.length]; }
+$('#chk').onclick = () => { $$('.g', EN).forEach(g => { if (!g.dataset.done) { if (g.querySelector('input').value.trim()) check(g); else { g.querySelector('input').value = ''; g.insertAdjacentHTML('beforeend', `<span class="fx">${esc(g.dataset.a)}</span>`); fin(g, 'bad'); } } });
+  const [ok, sh, n] = score(); $('#res').innerHTML = `Верно: <b>${ok} / ${n}</b> · подсмотрела: ${sh}`; };
+$('#again').onclick = () => { render(); PE.scrollTop = PR.scrollTop = 0; };
+$('#send').onclick = async () => { const [ok, sh, n] = score(); const mist = $$('.g', EN).filter(g => g.dataset.done === 'bad').map(g => `«${g.dataset.a}» — написала «${g.querySelector('input').value || '—'}»`);
+  $('#msg').textContent = 'Отправляю…';
+  try { await fetch(SURL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ student: 'Маша', hw: 'Stranger Things S1E1 · Where’s Will? (пропуски в сцене)', score: `${ok}/${n}`, pct: Math.round(ok / n * 100) + '%', parts: `Сцена: ${ok}/${n}, подсмотрела ${sh}`, mistakes: mist }) });
+    $('#msg').textContent = 'Отправлено ✓ Спасибо!'; } catch (e) { $('#msg').textContent = 'Не получилось отправить, попробуй ещё раз.'; } };
+window.addEventListener('resize', eq); render();
+</script></body></html>
